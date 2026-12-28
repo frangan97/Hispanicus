@@ -48,5 +48,15 @@ window.HYS_OBRAS=[
   "versos": 3040,
   "folios": 96,
   "palabras": 21864
+ },
+ {
+  "id": "alexandre",
+  "titulo": "Libro de Alexandre",
+  "autor": "Anónimo",
+  "periodo": "Original de la primera mitad del siglo XIII · copia de 1301-1400",
+  "codice": "BNE, VITR/5/10 (ms. O)",
+  "versos": 10157,
+  "folios": 306,
+  "palabras": 72265
  }
 ];

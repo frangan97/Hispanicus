@@ -1,0 +1,9 @@
+Imágenes de los folios del Libro de Alexandre, manuscrito O (Biblioteca Nacional de España, VITR/5/10).
+
+Procedencia: Imágenes procedentes de los fondos de la Biblioteca Nacional de España.
+Tomadas de los PDF de la Biblioteca Digital Hispánica (http://bdh-rd.bne.es/viewer.vm?id=0000008671&page=1).
+Licencia: Creative Commons Reconocimiento 4.0 (CC BY 4.0), según las normas de reutilización de la BNE.
+
+Un archivo por página (1r.jpg ... 153v.jpg), reducido a 1254 px de alto, en JPEG calidad 72.
+Script: scripts/folios_alexandre.py
+La portada (web/img/alexandre.jpg) es un recorte de la miniatura del fol. 45v.

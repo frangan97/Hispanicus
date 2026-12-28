@@ -3,7 +3,7 @@ y el resumen web/data/obras.js que usa la página de inicio.
 
  - Palabras con <seg corresp="obj:demel_d..."> en el TEI: lema verificado por el DEMel (v=1).
  - Resto de las palabras: tabla manual, frecuencia, forma única, segmentación o terminación (ver lematizador.py).
-Uso:  python3 scripts/build_obra.py [cid | oria | todas]        (sin argumento: todas)
+Uso:  python3 scripts/build_obra.py [cid | oria | alexandre | todas]        (sin argumento: todas)
 Variable HYS_OUT=ruta.json: construir UNA obra sin tablas manuales y sin tocar la web (la usa proponer_manuales.py).
 Para agregar una obra: sumar una entrada a OBRAS (TEI, recorte, meta), crear datos/manual/<obra>.csv y sumar su
 tarjeta en la página de inicio (index.html).
@@ -79,6 +79,19 @@ OBRAS = {
                  "lexico": "DEMel, publicación de datos (CC BY-SA 4.0), doi:10.18453/rosdok_id00005462",
                  "fuente_html": "Texto: <em>Vida de Santo Domingo de Silos</em>, de Gonzalo de Berceo, según la edición de Francisco Gago Jover, «Obras de Gonzalo de Berceo» (2011), Spanish Poetic Texts, Hispanic Seminary of Medieval Studies (dominio público), tomada del corpus de textos del DEMel, texto t0120 (" + A_DOI_TXT + "). Se muestra el pasaje de esa edición que corresponde a este poema (fols. 66r-113v), sin las demás obras de Berceo. Las fechas del DEMel para las obras de Berceo son c. 1230-c. 1256.",
                  "facsimil": FAC_BERCEO},
+    },
+    "alexandre": {
+        # no está en el corpus del DEMel: el TEI se arma con scripts/osta_a_tei.py desde la transcripción del OSTA
+        "tei_ruta": "datos/osta/alexandre.tei.xml", "docs": "alexandre_documentaciones.csv", "recorte": None,
+        "meta": {"obra": "Libro de Alexandre", "codice": "BNE, VITR/5/10 (ms. O)", "autor": "Anónimo", "sigla": "Alexandre", "datacion": "a 1230-c 1250",
+                 "periodo": "Original de la primera mitad del siglo XIII · copia de 1301-1400",
+                 "edicion": "Corfis, Ivy A. (transcr.). «TEXT.ALX.txt, semi-paleographic transcription». Old Spanish Textual Archive. Hispanic Seminary of Medieval Studies.",
+                 "texto": "Old Spanish Textual Archive, TEXT.ALX.txt (CC BY-NC-SA 4.0), https://github.com/hispanicseminary/OSTA",
+                 "lexico": "DEMel, publicación de datos (CC BY-SA 4.0), doi:10.18453/rosdok_id00005462",
+                 "fuente_html": "Texto: <em>Libro de Alexandre</em>, manuscrito O (BNE, VITR/5/10), transcripción semipaleográfica de Ivy A. Corfis, <a href=\"https://github.com/hispanicseminary/OSTA\">Old Spanish Textual Archive</a>, Hispanic Seminary of Medieval Studies, <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es\">CC BY-NC-SA 4.0</a> (uso no comercial). Adaptada: se desarrollan las abreviaturas, se incorporan las enmiendas y reconstrucciones, y se omiten las supresiones, los reclamos y las glosas marginales. Los folios 150r-151v traen el testamento y las cartas de Alejandro, en prosa: sus renglones también se cuentan como versos.",
+                 "facsimil": {"dir": "img/alexandre/",
+                              "credito": "Imagen procedente de los fondos de la Biblioteca Nacional de España (VITR/5/10), CC BY 4.0.",
+                              "credito_html": "Imágenes del manuscrito: procedentes de los fondos de la Biblioteca Nacional de España (VITR/5/10, <a href=\"https://www.bne.es/es/catalogos/biblioteca-digital-hispanica\">Biblioteca Digital Hispánica</a>), <a href=\"https://creativecommons.org/licenses/by/4.0/deed.es\">CC BY 4.0</a>."}},
     },
 }
 
@@ -173,7 +186,7 @@ def construir(obra, cfg):
         return out
 
     # --- TEI -> folios / versos / palabras
-    body = open(f"{H}/Mueller_Corpus_2026_data/texts/tei/demel_{cfg['tei']}.tei.xml", encoding="utf-8").read()
+    body = open(f"{H}/" + (cfg.get("tei_ruta") or f"Mueller_Corpus_2026_data/texts/tei/demel_{cfg['tei']}.tei.xml"), encoding="utf-8").read()
     body = body[body.index("<body"):body.index("</body>")]
     if cfg["recorte"]:
         ini, fin_txt, *resto = cfg["recorte"]
